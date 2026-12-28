@@ -1,0 +1,61 @@
+.gitignore
+  s_ef9a579325a8e2::t_cff02283f27e6b 48-50
+README.md
+  s_ef9a579325a8e2::t_bbbf311c5235dd 12-13,98-142,249-262,279,356,358-359,362
+app.config.ts
+  s_ef9a579325a8e2::t_f64133e54537bf 42-45
+app/_layout.tsx
+  s_ef9a579325a8e2::t_c3047c2465b88e 19,43
+modules/atlas-watch/expo-module.config.json
+  s_ef9a579325a8e2::t_5d197c68c79bc6 1-6
+modules/atlas-watch/index.ts
+  s_ef9a579325a8e2::t_f7ce7b17ae1d46 1-27
+modules/atlas-watch/ios/AtlasWatch.podspec
+  s_ef9a579325a8e2::t_f1e17ce45ce9ed 1-22
+modules/atlas-watch/ios/AtlasWatchModule.swift
+  s_ef9a579325a8e2::t_d1fdcf55fcbba4 1-152
+package-lock.json
+  s_ef9a579325a8e2::t_e56aff0a384c6f 3,9,11,422-507,1192-1597,2483-2578,2841-2850,5476-5481,6780-6807,7837-7851,9526-9531,10882-10908,11032-11044,11800-11829
+package.json
+  s_ef9a579325a8e2::t_e39770ac5cdf09 15
+src/data/destinations.ts
+  s_ef9a579325a8e2::t_c4365339f9aa6f 40-48
+src/state/AppState.tsx
+  s_ef9a579325a8e2::t_564409e37dbe19 28-29,45,53-60,77-88
+src/watch/WatchBridge.tsx
+  s_ef9a579325a8e2::t_99972d44aee27d 1-55
+targets/watch/AtlasWatchApp.swift
+  s_ef9a579325a8e2::t_42939d8718d882 1-49
+targets/watch/HomeView.swift
+  s_ef9a579325a8e2::t_f5e9963269ef5f 1-134
+targets/watch/Info.plist
+  s_ef9a579325a8e2::t_c935abd1b255f2 1-5
+targets/watch/Models.swift
+  s_ef9a579325a8e2::t_7ae5b535d93817 1-59
+targets/watch/PlaceView.swift
+  s_ef9a579325a8e2::t_d260cc15e7c577 1-124
+targets/watch/Theme.swift
+  s_ef9a579325a8e2::t_407c3eed107238 1-29
+targets/watch/WatchStore.swift
+  s_ef9a579325a8e2::t_fc506b8ed76b94 1-135
+targets/watch/expo-target.config.js
+  s_ef9a579325a8e2::t_1de4f3c396be4c 1-21
+vibeview.json
+  s_ef9a579325a8e2::t_6e846af3c6bda9 9,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "68c52e827eddb6fb4c9666808aeb2fa5d16ddead",
+  "prompts": {},
+  "sessions": {
+    "s_ef9a579325a8e2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ffbdb2b-c8c4-43ef-aecf-dc10dfa9a85f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Aurimas Mickys <aurimasmickys@gmail.com>"
+    }
+  }
+}
