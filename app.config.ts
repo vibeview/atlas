@@ -39,6 +39,10 @@ const config: ExpoConfig = {
     './plugins/with-vibeview-signing',
     'expo-router',
     'expo-font',
+    // The Apple Watch app in targets/watch, added to the iPhone build. A store
+    // build leaves it out (ATLAS_WATCH=0 in vibeview.json): a watch app is
+    // signed with a provisioning profile of its own.
+    ...(process.env.ATLAS_WATCH === '0' ? [] : ['@bacons/apple-targets']),
     [
       'expo-splash-screen',
       {

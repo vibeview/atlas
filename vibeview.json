@@ -6,10 +6,10 @@
     "ios": {
       "deviceCategory": "phone",
       "build": {
-        "command": "npm ci && npx expo prebuild --platform ios && xcodebuild -workspace ios/Atlas.xcworkspace -scheme Atlas -configuration Debug -sdk iphonesimulator -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO",
+        "command": "xcodebuild -downloadPlatform watchOS && npm ci && npx expo prebuild --platform ios && xcodebuild -workspace ios/Atlas.xcworkspace -scheme Atlas -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO",
         "artifact": "ios/build/Build/Products/Debug-iphonesimulator/*.app",
         "autoIncrement": true,
-        "productionCommand": "npm ci && npx expo prebuild --platform ios && xcodebuild archive -workspace ios/Atlas.xcworkspace -scheme Atlas -configuration Release -archivePath ios/build/Atlas.xcarchive CODE_SIGN_STYLE=Manual ${VIBEVIEW_DEVELOPMENT_TEAM:+\"DEVELOPMENT_TEAM=$VIBEVIEW_DEVELOPMENT_TEAM\"} ${VIBEVIEW_PROVISIONING_PROFILE:+\"PROVISIONING_PROFILE_SPECIFIER=$VIBEVIEW_PROVISIONING_PROFILE\"} ${VIBEVIEW_CODE_SIGN_IDENTITY:+\"CODE_SIGN_IDENTITY=$VIBEVIEW_CODE_SIGN_IDENTITY\"} && xcodebuild -exportArchive -archivePath ios/build/Atlas.xcarchive -exportPath ios/build -exportOptionsPlist \"$VIBEVIEW_EXPORT_OPTIONS_PLIST\"",
+        "productionCommand": "npm ci && ATLAS_WATCH=0 npx expo prebuild --platform ios && xcodebuild archive -workspace ios/Atlas.xcworkspace -scheme Atlas -configuration Release -archivePath ios/build/Atlas.xcarchive CODE_SIGN_STYLE=Manual ${VIBEVIEW_DEVELOPMENT_TEAM:+\"DEVELOPMENT_TEAM=$VIBEVIEW_DEVELOPMENT_TEAM\"} ${VIBEVIEW_PROVISIONING_PROFILE:+\"PROVISIONING_PROFILE_SPECIFIER=$VIBEVIEW_PROVISIONING_PROFILE\"} ${VIBEVIEW_CODE_SIGN_IDENTITY:+\"CODE_SIGN_IDENTITY=$VIBEVIEW_CODE_SIGN_IDENTITY\"} && xcodebuild -exportArchive -archivePath ios/build/Atlas.xcarchive -exportPath ios/build -exportOptionsPlist \"$VIBEVIEW_EXPORT_OPTIONS_PLIST\"",
         "productionArtifact": "ios/build/*.ipa"
       }
     },

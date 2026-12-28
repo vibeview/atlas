@@ -9,7 +9,8 @@ the same six saved places, the same two trips and the same photos.
 [vibeview.io](https://vibeview.io), and it shows a complete
 [VibeView](https://vibeview.io) setup for an Expo project: cloud builds, live
 development on cloud simulators and emulators, signing and store submission.
-It is also a worked example of an adaptive React Native layout for iPhone Duo.
+It is also a worked example of an adaptive React Native layout for iPhone Duo,
+and of an Expo app with an Apple Watch companion (see [Apple Watch](#apple-watch)).
 Copy the parts you need; do not expect much from the app itself.
 
 React Native + Expo (SDK 58 preview), TypeScript, Expo Router. One codebase,
@@ -93,6 +94,51 @@ navigator and the destination pane without ever remounting the navigator.
 The full inner display needs a build against the iOS 27.1 SDK (Xcode 27.1).
 Built with an older SDK, Atlas runs on iPhone Duo in compatibility mode, in
 a phone-sized window, and keeps the one-pane layout.
+
+## Apple Watch
+
+Atlas has a companion app for Apple Watch. The iPhone app owns the saved
+places and trips; the watch shows them and can act on them.
+
+<p align="center">
+  <img src="docs/screenshots/watch-next-trip.png" alt="Atlas on Apple Watch: the next trip, Santorini, above the saved places" width="30%">
+  <img src="docs/screenshots/watch-saved.png" alt="The saved places on the watch as photo cards, Tulum first" width="30%">
+  <img src="docs/screenshots/watch-place.png" alt="Zermatt on the watch with a heart and an Open on iPhone button" width="30%">
+</p>
+
+- **Next trip and saved places**: the next trip on top, then the saved
+  places as photo cards, newest first.
+- **Save on the iPhone, see it on the watch**: a place saved on the iPhone
+  becomes the first card on the watch, and the list scrolls to it.
+- **Open on iPhone**: a place page on the watch opens that place in the
+  iPhone app.
+- **Remove on the watch**: the heart on the watch takes a place out of Saved
+  on the iPhone too.
+
+How it is put together:
+
+- [`targets/watch/`](targets/watch/) is a SwiftUI watchOS app.
+  [`@bacons/apple-targets`](https://github.com/EvanBacon/expo-apple-targets)
+  adds it to the Xcode project at `expo prebuild`, so there is still no
+  checked-in `ios/`. The watch app travels inside the iPhone app, at
+  `Atlas.app/Watch/AtlasWatch.app`.
+- [`modules/atlas-watch/`](modules/atlas-watch/) is a small Expo module
+  around WatchConnectivity, and
+  [`src/watch/WatchBridge.tsx`](src/watch/WatchBridge.tsx) feeds it: a
+  snapshot of the places, the saved ones and the trips goes to the watch
+  whenever it changes, and what the wearer does comes back as events.
+- The snapshot goes out as the application context and, while the watch app
+  can be reached, as a message too. The watch asks for it until the first
+  one arrives, because either app may start first.
+- The watch app carries its own small copies of the photos
+  (`assets/watch/`), so it never waits for the iPhone to send a picture.
+- A build with a watch app is built for the simulator destination
+  (`-destination 'generic/platform=iOS Simulator'`, not `-sdk
+  iphonesimulator`) and needs the watchOS platform in Xcode; the build
+  command in `vibeview.json` downloads it first.
+- A store build leaves the watch app out (`ATLAS_WATCH=0` in
+  `productionCommand`): a watch app is signed with a provisioning profile of
+  its own.
 
 ## TV
 
@@ -200,6 +246,20 @@ vibeview ui-tree --session $S                     # both panes, with their test 
 vibeview dev-stop                                 # sessions bill minutes while they run
 ```
 
+**Apple Watch**: start the session on an iPhone with an Apple Watch. The
+watch app comes with the iPhone build; see
+[Apple Watch](https://vibeview.io/docs/apple-watch).
+
+```bash
+vibeview dev --detach --json --platform ios --companion apple_watch
+S=<session_id>
+vibeview screenshot --session $S --screen watch --out watch.png
+vibeview ui-tree --session $S --screen watch      # the watch app's elements
+vibeview tap --text "Open on iPhone" --session $S --screen watch
+vibeview logs --session $S --screen watch         # the watch app's log
+vibeview dev-stop
+```
+
 **Production builds and store submission**: a signed release build needs a
 signing credential uploaded to your VibeView organization first (see
 [App signing](https://vibeview.io/docs/app-signing)).
@@ -216,7 +276,7 @@ vibeview submit --platform android --track internal
 |---|---|
 | `defaultPlatform` | Platform `vibeview build` / `vibeview dev` use when `--platform` is omitted. |
 | `metroCommand`, `metroPort` | How `vibeview dev` starts Metro when nothing is listening on the port. |
-| `platforms.<p>.build.command` / `.artifact` | The debug (simulator / emulator) build. Each command runs `npm ci` (a cloud build starts from a clean checkout), `expo prebuild` for the platform, then drives `xcodebuild` (simulator SDK, no code signing) or `gradlew assembleDebug` directly. `npx expo run:*` expects a booted simulator or a connected device to install onto, which a build machine does not have. |
+| `platforms.<p>.build.command` / `.artifact` | The debug (simulator / emulator) build. Each command runs `npm ci` (a cloud build starts from a clean checkout), `expo prebuild` for the platform, then drives `xcodebuild` (simulator destination, no code signing) or `gradlew assembleDebug` directly. `npx expo run:*` expects a booted simulator or a connected device to install onto, which a build machine does not have. |
 | `platforms.<p>.build.productionCommand` / `.productionArtifact` | The signed release build used by `vibeview build --cloud --production`: `xcodebuild archive` + `-exportArchive` producing an `.ipa`, or `gradlew bundleRelease` producing an `.aab`. |
 | `platforms.<p>.build.autoIncrement` | Each production build receives the next build number as `VIBEVIEW_BUILD_NUMBER`; `app.config.ts` maps it to `ios.buildNumber` and `android.versionCode`. |
 | `platforms.android.submit.track` | The Google Play track `vibeview submit` uses. |
@@ -293,9 +353,13 @@ src/
   data/destinations.ts      the seven destinations
   state/AppState.tsx        saved places and trips (in memory, seeded)
   theme/theme.ts            colours, fonts, radii
+  watch/WatchBridge.tsx     keeps the Apple Watch app in step (iOS)
 modules/atlas-fold/         native view reporting the fold and cameras (iOS)
+modules/atlas-watch/        the link to the Apple Watch app (iOS)
+targets/watch/              the Apple Watch app (SwiftUI)
 plugins/                    Expo config plugins for cloud builds and signing
 assets/photos/              the seven bundled photos
+assets/watch/               small copies of them for the watch app
 docs/screenshots/           the images in this README
 docs/content-sources.md     sources for every fact in the TV content
 app.config.ts               app name, ids, icon, splash, build number

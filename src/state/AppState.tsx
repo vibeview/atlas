@@ -25,6 +25,8 @@ type AppStateValue = {
   saved: string[];
   isSaved: (id: string) => boolean;
   toggleSaved: (id: string) => void;
+  /** Saves or removes a place whatever it is now; the Apple Watch app uses it. */
+  setSaved: (id: string, value: boolean) => void;
   trips: Trip[];
   addTrip: (destinationId: string, title: string) => void;
   /**
@@ -40,7 +42,7 @@ type AppStateValue = {
 const AppStateContext = createContext<AppStateValue | null>(null);
 
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
-  const [saved, setSaved] = useState<string[]>(SEEDED_SAVED);
+  const [saved, setSavedIds] = useState<string[]>(SEEDED_SAVED);
   const [trips, setTrips] = useState<Trip[]>(SEEDED_TRIPS);
   const [selectedId, setSelectedId] = useState(DEFAULT_SELECTED);
   const [selectionSeq, setSelectionSeq] = useState(0);
@@ -48,7 +50,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const isSaved = useCallback((id: string) => saved.includes(id), [saved]);
 
   const toggleSaved = useCallback((id: string) => {
-    setSaved((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }, []);
+
+  const setSaved = useCallback((id: string, value: boolean) => {
+    setSavedIds((prev) => {
+      if (prev.includes(id) === value) return prev;
+      return value ? [...prev, id] : prev.filter((x) => x !== id);
+    });
   }, []);
 
   const addTrip = useCallback((destinationId: string, title: string) => {
@@ -65,8 +74,18 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ saved, isSaved, toggleSaved, trips, addTrip, selectedId, selectionSeq, select }),
-    [saved, isSaved, toggleSaved, trips, addTrip, selectedId, selectionSeq, select],
+    () => ({
+      saved,
+      isSaved,
+      toggleSaved,
+      setSaved,
+      trips,
+      addTrip,
+      selectedId,
+      selectionSeq,
+      select,
+    }),
+    [saved, isSaved, toggleSaved, setSaved, trips, addTrip, selectedId, selectionSeq, select],
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
