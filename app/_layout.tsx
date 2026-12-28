@@ -16,6 +16,7 @@ import { AdaptiveLayoutProvider } from '../src/layout/AdaptiveLayout';
 import { AdaptiveShell } from '../src/layout/AdaptiveShell';
 import { AppStateProvider } from '../src/state/AppState';
 import { colors } from '../src/theme/theme';
+import { WatchBridge } from '../src/watch/WatchBridge';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -39,6 +40,7 @@ export default function RootLayout() {
         <AppStateProvider>
           <AdaptiveLayoutProvider>
             <StatusBar style="dark" />
+            <WatchBridge />
             <AdaptiveShell>
               <Stack
                 screenOptions={{

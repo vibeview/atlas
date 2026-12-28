@@ -37,6 +37,15 @@ const photos = {
   tulum: require('../../assets/photos/beach.jpg') as Photo,
 };
 
+/**
+ * The name of a bundled photo. The Apple Watch app ships its own small copies
+ * under the same names (`assets/watch/`), so the phone sends a name, not pixels.
+ */
+export function photoKeyOf(photo: Photo): string {
+  const entry = Object.entries(photos).find(([, value]) => value === photo);
+  return entry ? entry[0] : '';
+}
+
 export const destinations: Destination[] = [
   {
     id: 'santorini',

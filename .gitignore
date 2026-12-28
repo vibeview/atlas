@@ -45,3 +45,6 @@ scripts/node_modules/
 
 # Roku package output
 roku/out/
+
+# @bacons/apple-targets writes the watch app's asset catalog here on every prebuild
+/targets/*/Assets.xcassets/
