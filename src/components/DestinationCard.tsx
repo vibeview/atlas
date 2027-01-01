@@ -58,11 +58,12 @@ export function DestinationCard({
         testID={`card-save-${destination.id}`}
         accessibilityLabel={saved ? `Saved ${destination.name}` : `Save ${destination.name}`}
         accessibilityRole="button"
-        hitSlop={8}
         onPress={onToggleSaved}
         style={styles.heartButton}
       >
-        <HeartIcon size={14} color={saved ? colors.amber : colors.ink} filled={saved} />
+        <View style={styles.heartCircle}>
+          <HeartIcon size={14} color={saved ? colors.amber : colors.ink} filled={saved} />
+        </View>
       </Pressable>
 
       <View style={styles.caption}>
@@ -111,10 +112,19 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
     fontVariant: ['tabular-nums'],
   },
+  // The 44 pt touch area fills the card's corner. It is real size, not hitSlop,
+  // because the card clips touches outside its bounds.
   heartButton: {
     position: 'absolute',
-    top: 8,
-    right: 8,
+    top: 0,
+    right: 0,
+    width: 44,
+    height: 44,
+    paddingTop: 8,
+    paddingRight: 8,
+    alignItems: 'flex-end',
+  },
+  heartCircle: {
     width: 26,
     height: 26,
     borderRadius: 13,
