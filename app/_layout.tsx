@@ -9,6 +9,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
+import { LogBox } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -19,6 +20,10 @@ import { colors } from '../src/theme/theme';
 import { WatchBridge } from '../src/watch/WatchBridge';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// In development builds this banner covers the tab bar and takes the first tap.
+// Warnings still show in React Native DevTools.
+LogBox.ignoreLogs([/Open debugger to view warnings/]);
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
