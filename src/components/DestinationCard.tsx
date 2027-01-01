@@ -34,30 +34,42 @@ export function DestinationCard({
   const size =
     variant === 'grid' && width !== undefined ? { width, height: (width * 4) / 3 } : null;
   return (
-    <Pressable
-      testID={`destination-card-${destination.id}`}
-      accessibilityLabel={`${destination.name}, ${destination.country}`}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      onPress={onPress}
-      style={[styles.card, variant === 'rail' ? styles.rail : size]}
-    >
-      <Image source={destination.photo} style={StyleSheet.absoluteFill} contentFit="cover" />
-      <LinearGradient
-        colors={['transparent', 'rgba(0,0,0,0.65)']}
-        locations={[0.45, 1]}
+    <View style={[styles.card, variant === 'rail' ? styles.rail : size]}>
+      {/* The heart is a sibling of this button, not its child: iOS reads a
+          button as one element and hides any button inside it. */}
+      <Pressable
+        testID={`destination-card-${destination.id}`}
+        accessibilityLabel={`${destination.name}, ${destination.country}`}
+        accessibilityRole="button"
+        accessibilityState={{ selected }}
+        onPress={onPress}
         style={StyleSheet.absoluteFill}
-      />
+      >
+        <Image source={destination.photo} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <LinearGradient
+          colors={['transparent', 'rgba(0,0,0,0.65)']}
+          locations={[0.45, 1]}
+          style={StyleSheet.absoluteFill}
+        />
 
-      <View style={styles.ratingPill}>
-        <StarIcon size={10} />
-        <Text style={styles.ratingText}>{destination.rating.toFixed(1)}</Text>
-      </View>
+        <View style={styles.ratingPill}>
+          <StarIcon size={10} />
+          <Text style={styles.ratingText}>{destination.rating.toFixed(1)}</Text>
+        </View>
+
+        <View style={styles.caption}>
+          <Text style={styles.name} numberOfLines={1}>
+            {destination.name}
+          </Text>
+          <Text style={styles.country}>{destination.country}</Text>
+        </View>
+      </Pressable>
 
       <Pressable
         testID={`card-save-${destination.id}`}
         accessibilityLabel={saved ? `Saved ${destination.name}` : `Save ${destination.name}`}
         accessibilityRole="button"
+        accessibilityState={{ selected: saved }}
         onPress={onToggleSaved}
         style={styles.heartButton}
       >
@@ -66,15 +78,8 @@ export function DestinationCard({
         </View>
       </Pressable>
 
-      <View style={styles.caption}>
-        <Text style={styles.name} numberOfLines={1}>
-          {destination.name}
-        </Text>
-        <Text style={styles.country}>{destination.country}</Text>
-      </View>
-
       {selected && <View pointerEvents="none" style={styles.selectedRing} />}
-    </Pressable>
+    </View>
   );
 }
 
